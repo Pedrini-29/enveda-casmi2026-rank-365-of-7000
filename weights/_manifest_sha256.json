@@ -1,0 +1,153 @@
+[
+ {
+  "source": "kaggle.com/datasets/lorenzopedrini/casmi26-v5-7-selfies",
+  "kaggle_path": "best_v5_7_selfies_final_listdpo.pt",
+  "local": "denovo/sf_fwd_v5_7/best_v5_7_selfies_final_listdpo.pt",
+  "bytes": 160201043,
+  "sha256": "949290b611aec390d1f1c38802c317324fadf0b0c1d4a16f80d37cec3de9ab07"
+ },
+ {
+  "source": "kaggle.com/datasets/lorenzopedrini/casmi26-v5-7-selfies",
+  "kaggle_path": "selfies_bpe_v5_7_comp1024.json",
+  "local": "denovo/sf_fwd_v5_7/selfies_bpe_v5_7_comp1024.json",
+  "bytes": 86971,
+  "sha256": "20b837dccbafd57af6eb73c86eb5884db38028010cbd19d1fe6a536e163bbb94"
+ },
+ {
+  "source": "kaggle.com/datasets/lorenzopedrini/casmi26-v5-7-selfies-rev",
+  "kaggle_path": "best_v5_7_selfies_rev_final_listdpo.pt",
+  "local": "denovo/sf_rev_v5_7/best_v5_7_selfies_rev_final_listdpo.pt",
+  "bytes": 159947357,
+  "sha256": "79120aaf0359d366ded3bd9c4437dcf91880bd1b26551299439ee5b36dfa3c5c"
+ },
+ {
+  "source": "kaggle.com/datasets/lorenzopedrini/casmi26-v5-7-selfies-rev",
+  "kaggle_path": "selfies_bpe_v5_7_comp1024_rev.json",
+  "local": "denovo/sf_rev_v5_7/selfies_bpe_v5_7_comp1024_rev.json",
+  "bytes": 86971,
+  "sha256": "20b837dccbafd57af6eb73c86eb5884db38028010cbd19d1fe6a536e163bbb94"
+ },
+ {
+  "source": "kaggle.com/code/lorenzopedrini/10-02-v5-5",
+  "kaggle_path": "best_v5_5_final_listdpo.pt",
+  "local": "denovo/smi_fwd_v5_5/best_v5_5_final_listdpo.pt",
+  "bytes": 160637811,
+  "sha256": "7d6390dbfc9ebade1d1e3c602d03a84205a073c41962d7e7c150e214d128ea58"
+ },
+ {
+  "source": "kaggle.com/code/lorenzopedrini/10-02-v5-5-reversed",
+  "kaggle_path": "best_v5_5_rev_final_listdpo.pt",
+  "local": "denovo/smi_rev_v5_5/best_v5_5_rev_final_listdpo.pt",
+  "bytes": 160639075,
+  "sha256": "4a2f70deb5a9f075d946520d791d3ba68a0434daf90fbe6c80d6d0f769eeec65"
+ },
+ {
+  "source": "kaggle.com/code/lorenzopedrini/04-tokenizer-vocabulary-training",
+  "kaggle_path": "trained_vocabulary.json",
+  "local": "denovo/smiles_vocab/trained_vocabulary.json",
+  "bytes": 21675,
+  "sha256": "f2eed9a5d4f13d5bb3be645366c61d8b01f18335c231b896b4f8eaa04bd5dc86"
+ },
+ {
+  "source": "kaggle.com/code/lorenzopedrini/10-04-01-reranker-milestone-3",
+  "kaggle_path": "path2_m3_tier0/tier0_calibration_config.json",
+  "local": "indexes/tier0/tier0_calibration_config.json",
+  "bytes": 3191,
+  "sha256": "4bcae3f367a22536fb81bd85ae7b628dd841c89f976334a5d8b739108d7255d5"
+ },
+ {
+  "source": "kaggle.com/code/lorenzopedrini/10-04-01-reranker-milestone-3",
+  "kaggle_path": "path2_m3_tier0/tier0_train_spectral_index.npz",
+  "local": "indexes/tier0/tier0_train_spectral_index.npz",
+  "bytes": 835348020,
+  "sha256": "62c01d85d91aaeebae5db8e40454226853267c56fb9a70f066cf00c7913959fc",
+  "shipped": false,
+  "note": "not in the repository: derived from the competition train.parquet, which may not be redistributed. Rebuild it (README section 2.6); the sha256 is that of the scored run."
+ },
+ {
+  "source": "kaggle.com/code/lorenzopedrini/10-08-01-analog-metfrag-lock-m8",
+  "kaggle_path": "path2_m8_analog_fusion/m8_analog_lib_fps.npz",
+  "local": "indexes/m8_analog/m8_analog_lib_fps.npz",
+  "bytes": 23436724,
+  "sha256": "ecb192eeb43590c84fff8b297d6d04e80c5057c4c9acc47ee59b95f14a7703b1",
+  "shipped": false,
+  "note": "not in the repository: derived from the competition train.parquet, which may not be redistributed. Rebuild it (README section 2.6); the sha256 is that of the scored run."
+ },
+ {
+  "source": "kaggle.com/code/lorenzopedrini/10-08-01-analog-metfrag-lock-m8",
+  "kaggle_path": "path2_m8_analog_fusion/reranker_hybrid_path2_m8_7scorer.pkl",
+  "local": "rankers/m8_7scorer/reranker_hybrid_path2_m8_7scorer.pkl",
+  "bytes": 171892,
+  "sha256": "81f1fb2518e54cfbe346b4a19ccd407ad3d512e73012dc39a137a188e5f7b7eb"
+ },
+ {
+  "source": "kaggle.com/code/lorenzopedrini/10-04-01-reranker-milestone-2",
+  "kaggle_path": "path2_m2_hybrid_reranker/reranker_hybrid_path2_v1.pkl",
+  "local": "rankers/m2_hybrid/reranker_hybrid_path2_v1.pkl",
+  "bytes": 264963,
+  "sha256": "a80c8d9f6717b413ca4420749eb53600f950c45238d6981d0826794b3b79fe7f"
+ },
+ {
+  "source": "kaggle.com/code/lorenzopedrini/10-09-02-iceberg-9scorer-m9b",
+  "kaggle_path": "path2_m9b_iceberg_9scorer/reranker_hybrid_path2_m9b_9scorer.pkl",
+  "local": "rankers/m9b_9scorer/reranker_hybrid_path2_m9b_9scorer.pkl",
+  "bytes": 347358,
+  "sha256": "d8caec636780cfab336ff7ebe967dac9bd3a1373956125e5a56e937491a33ac2"
+ },
+ {
+  "source": "kaggle.com/datasets/lorenzopedrini/new4-reranker-hybrid-path2-m11b-10scorer-dualpol",
+  "kaggle_path": "reranker_hybrid_path2_m11b_10scorer_dualpol.pkl",
+  "local": "rankers/new4_m11b_10scorer/reranker_hybrid_path2_m11b_10scorer_dualpol.pkl",
+  "bytes": 1026513,
+  "sha256": "d961b4ccab492a99efcaae8721f1ba9abc16d1a239cc0e2037ee6293839675c8"
+ },
+ {
+  "source": "kaggle.com/code/lorenzopedrini/10-11-01-casmi-fwdspec-m11",
+  "kaggle_path": "path2_m11_fwdspec/casmi_fwdspec_m11.pt",
+  "local": "scorers/fwdspec_m11/casmi_fwdspec_m11.pt",
+  "bytes": 273331355,
+  "sha256": "04cb30e54156bf9b7e6232ca19451056856c092a4fbbdb08b2adb00dcba82ec2"
+ },
+ {
+  "source": "kaggle.com/code/lorenzopedrini/10-07-01-casmi-fwdspec-m7",
+  "kaggle_path": "path2_m7_fwdspec/casmi_fwdspec_m7.pt",
+  "local": "scorers/fwdspec_m7/casmi_fwdspec_m7.pt",
+  "bytes": 82181833,
+  "sha256": "5f0119810517c1af2ed6bf5842b561666c43a6bf25fe846cdd12992296e669ca"
+ },
+ {
+  "source": "kaggle.com/code/lorenzopedrini/build-glacier-offline-bundle",
+  "kaggle_path": "glacier_offline_bundle/best.ckpt",
+  "local": "scorers/glacier/best.ckpt",
+  "bytes": 181594684,
+  "sha256": "59c8d1d7f8838fda53282bed99af3988d070f1c9928a4d78d8a96b4d7265dd2a"
+ },
+ {
+  "source": "kaggle.com/code/lorenzopedrini/build-iceberg-offline-bundle",
+  "kaggle_path": "iceberg_offline_bundle/iceberg_gen.ckpt",
+  "local": "scorers/iceberg/iceberg_gen.ckpt",
+  "bytes": 41561570,
+  "sha256": "2752e31fb7acbc51ce7c7b4de089fd57dbb66ce93349a4fb8521108ffc933109"
+ },
+ {
+  "source": "kaggle.com/code/lorenzopedrini/build-iceberg-offline-bundle",
+  "kaggle_path": "iceberg_offline_bundle/iceberg_inten.ckpt",
+  "local": "scorers/iceberg/iceberg_inten.ckpt",
+  "bytes": 40603693,
+  "sha256": "b0d87deabc470dfa8379287f443067cfc2bec4999f17ef0f507702b3e4640b5b"
+ },
+ {
+  "source": "kaggle.com/code/lorenzopedrini/build-iceberg-offline-bundle",
+  "kaggle_path": "iceberg_offline_bundle/iceberg_manifest.json",
+  "local": "scorers/iceberg/iceberg_manifest.json",
+  "bytes": 1629,
+  "sha256": "03e79f1d05b79d0bf397bf7ee7eba0e62a5562c0f957f9916abb1c7e3efb89e4"
+ },
+ {
+  "source": "kaggle.com/code/lorenzopedrini/10-05-02-isomer-biencoder-v2",
+  "kaggle_path": "path2_m5_isomer_biencoder_v2/casmi_isomer_biencoder_v2.pt",
+  "local": "scorers/isomer_biencoder_v2/casmi_isomer_biencoder_v2.pt",
+  "bytes": 156496331,
+  "sha256": "7388804d555beace5b9cb9600cb64529f943a6673f7f3afec4f5704eca3d9c21"
+ }
+]

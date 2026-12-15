@@ -1,0 +1,21 @@
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+*.part
+.env
+kaggle.json
+access_token
+
+# Built or downloaded at run time, never committed (README section 2):
+prediction_input/
+bundles/
+pubchem_dump/
+data/retrieval/
+pubchem_casmi_retrieval.parquet
+pubchem_casmi_enriched.parquet
+stage1a_curated_index.parquet
+submission.csv
+
+# Derived from the competition train.parquet: built locally, never committed (README section 2.6)
+weights/indexes/tier0/tier0_train_spectral_index.npz
+weights/indexes/m8_analog/m8_analog_lib_fps.npz

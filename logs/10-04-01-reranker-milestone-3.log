@@ -1,0 +1,56 @@
+11.0s 1 ============================================================================================================
+11.0s 2 CASMI 2026 — PATH 2 MILESTONE 3: TIER-0 SPECTRAL LIBRARY BUILD & DUAL-REGIME CALIBRATION
+11.0s 3 ============================================================================================================
+95.0s 4 [TIER-0 BUILD RG  5/21] Kept=655,360 specs | UniqMols=105,789 (83.2s)
+178.0s 5 [TIER-0 BUILD RG 10/21] Kept=1,310,719 specs | UniqMols=215,168 (166.2s)
+235.5s 6 [TIER-0 BUILD RG 15/21] Kept=1,966,070 specs | UniqMols=255,331 (223.7s)
+275.5s 7 [TIER-0 BUILD RG 20/21] Kept=2,538,409 specs | UniqMols=275,808 (263.7s)
+275.7s 8 [TIER-0 BUILD RG 21/21] Kept=2,539,593 specs | UniqMols=275,808 (263.9s)
+278.4s 9 [TIER-0 INDEX SAVED] /kaggle/working/path2_m3_tier0/tier0_train_spectral_index.npz (796.6 MB, 2,539,593 specs, AvgPeaks=17.5, Save=1.2s, Total=266.6s)
+278.5s 10 
+278.5s 11 ============================================================================================================
+278.5s 12 [REGIME A] CLASS-1 POSITIVE RECOVERY BENCHMARK (Cross-Library & Cross-Spectrum Holdout)
+278.5s 13 ============================================================================================================
+282.7s 14 [Class-1 Cross-Library (Diff Lab/Inst)  | N=300] Raw Tier-0: Top-1= 86.7% | Top-5= 89.7% | MRR@25=0.8797 (2.4s)
+286.5s 15 [Class-1 Cross-Spectrum (Diff CE/Add)   | N=500] Raw Tier-0: Top-1= 73.8% | Top-5= 88.6% | MRR@25=0.8058 (3.9s)
+286.8s 16 
+286.8s 17 [DISCOVERED MILESTONE-2 ARTIFACTS] Parquets=['VAL', 'NP-1SPEC', 'NP-XPOL'] | Bundle=/kaggle/input/notebooks/lorenzopedrini/10-04-01-reranker-milestone-2/path2_m2_hybrid_reranker/reranker_hybrid_path2_v1.pkl
+286.8s 18 
+286.8s 19 ============================================================================================================
+286.8s 20 [REGIME B] STRICT CLASS-2/3 UNSEEN SAFETY AUDIT ON MILESTONE 2 (`exclude_self_ik14=True`)
+286.8s 21 ============================================================================================================
+298.4s 22 [VAL      | N=1024] M2 Base MRR@25=0.4276 (T1 36.13%) | Unseen Decoys >=0.70ent/5pk=197 (19.2%) | >=0.85ent/6pk=103 (10.1%) (10.6s)
+300.1s 23 [NP-1SPEC | N= 250] M2 Base MRR@25=0.8238 (T1 74.4%) | Unseen Decoys >=0.70ent/5pk=66 (26.4%) | >=0.85ent/6pk=16 (6.4%) (1.7s)
+303.7s 24 [NP-XPOL  | N= 250] M2 Base MRR@25=0.8242 (T1 74.0%) | Unseen Decoys >=0.70ent/5pk=103 (41.2%) | >=0.85ent/6pk=40 (16.0%) (3.6s)
+303.7s 25 
+303.7s 26 ============================================================================================================
+303.7s 27 [TIER-0 GATE CALIBRATION SWEEP] Class-1 Recovery (Regime A) vs Class-2/3 Safety (Regime B)
+303.7s 28 ============================================================================================================
+305.9s 29 Gate_Policy  C1_XLib_TPR%  C1_XLib_Prec%  C1_XSpec_TPR%  VAL_FPR%  VAL_MRR  VAL_dMRR  NP-1SPEC_FPR%  NP-1SPEC_MRR  NP-1SPEC_dMRR  NP-XPOL_FPR%  NP-XPOL_MRR  NP-XPOL_dMRR
+305.9s 30 G0. Disabled (M2 Only Baseline)           0.0          100.0            0.0       0.0   0.4276    0.0000            0.0        0.8238         0.0000           0.0       0.8242        0.0000
+305.9s 31 G1. Ultra-Strict (Ent>=0.90, Pk>=6)          72.3           97.7           28.0       9.5   0.4177   -0.0099            6.4        0.8012        -0.0226          19.2       0.7518       -0.0724
+305.9s 32 G2. Strict       (Ent>=0.85, Pk>=6)          75.0           97.0           39.2      12.6   0.4084   -0.0192           11.6        0.7844        -0.0394          27.6       0.7202       -0.1040
+305.9s 33 G3. Balanced     (Ent>=0.80, Pk>=6)          75.7           97.0           46.2      15.2   0.4041   -0.0235           15.6        0.7664        -0.0574          32.0       0.6961       -0.1281
+305.9s 34 G4. Moderate     (Ent>=0.75, Pk>=5)          79.3           96.4           54.6      19.4   0.3950   -0.0326           24.0        0.7305        -0.0933          41.6       0.6540       -0.1702
+305.9s 35 G5. Aggressive   (Ent>=0.70, Pk>=5)          79.7           96.4           60.0      22.3   0.3889   -0.0387           30.4        0.7057        -0.1181          48.0       0.6300       -0.1942
+305.9s 36 G6. Soft-Only    (Ent>=0.80, +3.0)          75.7           97.0           46.2      15.2   0.4146   -0.0130           15.6        0.7794        -0.0444          32.0       0.7273       -0.0969
+305.9s 37 
+305.9s 38 [LOCKED TIER-0 PRODUCTION GATE] G2. Strict       (Ent>=0.85, Pk>=6) -> ent>=0.85, modcos>=0.85, min_peaks>=6, boost=20.0
+305.9s 39 
+305.9s 40 [PROJECTED COMPETITION MRR@25 LIFT BY HIDDEN CLASS-1 TEST SHARE (Using Locked Gate)]
+305.9s 41 Class-1 Share =  0% | M2 Only=0.4276 -> M2 + Tier-0=0.4084 (Net +-0.0192 MRR)
+305.9s 42 Class-1 Share = 10% | M2 Only=0.4276 -> M2 + Tier-0=0.4426 (Net +0.0150 MRR)
+305.9s 43 Class-1 Share = 25% | M2 Only=0.4276 -> M2 + Tier-0=0.4938 (Net +0.0662 MRR)
+305.9s 44 Class-1 Share = 40% | M2 Only=0.4276 -> M2 + Tier-0=0.5450 (Net +0.1174 MRR)
+306.0s 45 
+306.0s 46 ============================================================================================================
+306.0s 47 [MILESTONE 3 COMPLETE in 4.92 min]
+306.0s 48 • Reusable Tier-0 Index  : /kaggle/working/path2_m3_tier0/tier0_train_spectral_index.npz
+306.0s 49 • Locked Gate Config     : /kaggle/working/path2_m3_tier0/tier0_calibration_config.json
+306.0s 50 ============================================================================================================
+309.4s 51 /usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\|'
+309.4s 52 cells[i][c] = re.sub('\\\\\|', '|', cell)
+309.7s 53 /usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\_'
+309.7s 54 text = re.sub(r'_', '\_', text) # Escape underscores in display text
+310.7s 55 [NbConvertApp] Converting notebook __script__.ipynb to html
+312.3s 56 [NbConvertApp] Writing 536310 bytes to __results__.html

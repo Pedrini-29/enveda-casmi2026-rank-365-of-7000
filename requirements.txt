@@ -1,0 +1,30 @@
+# CASMI 2026 - final solution (NEW4). Python 3.13, as on the Kaggle GPU image of December 2026.
+# On Kaggle the image already has most of these; the submission installs rdkit / selfies from the offline
+# wheel dataset `rdkit-selfies-wheel-01` when they are missing (Internet OFF).
+
+# Core
+numpy
+pandas
+pyarrow
+scipy
+scikit-learn            # the pickled StandardScalers were saved with 1.6.1; newer versions load them with a warning
+torch>=2.4              # CUDA build for GPU runs (T4 for an exact match of the submission numerics: fp16 AMP)
+lightgbm>=4.5
+catboost>=1.2
+tokenizers              # Hugging Face tokenizers (BPE-SELFIES vocabulary)
+rdkit==2026.9.3
+selfies==2.2.0
+
+# GLACIER / ICEBERG forward simulators (coleygroup/ms-pred). The offline bundles built by
+# training/05_offline_bundles/ package the ms-pred code plus these wheels.
+pytorch-lightning==2.6.6
+pygmtools
+linsatnet
+msbuddy
+# torch-scatter         # optional; the submission falls back to a pure-PyTorch scatter shim
+
+# Data download / training scripts
+requests                # 10_3_2_database_join_v1.py downloads COCONUT, LOTUS, NPAtlas, PubChemLite, ChEBI, LMSD
+duckdb                  # the same script does the 93 M-row band-by-band merge in DuckDB (auto-installs if absent)
+kaggle>=1.8             # Kaggle API (weights / notebook outputs)
+kagglehub               # Colab runs mirror Kaggle inputs with kagglehub

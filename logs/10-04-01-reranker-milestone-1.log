@@ -1,0 +1,131 @@
+1.7s 1 [INSTALL-OFFLINE] rdkit <- /kaggle/input/notebooks/lorenzopedrini/rdkit-selfies-wheel-01/wheels/rdkit-2026.9.3-cp313-cp313-manylinux_2_28_x86_64.whl
+14.9s 2 ============================================================================================================
+14.9s 3 CASMI 2026 — PATH 2 MILESTONE 1: STAGE-1 RETRIEVAL ∪ 4-WAY DE NOVO → STAGE-2 FP-4096 FUNNEL (CPU)
+14.9s 4 ============================================================================================================
+14.9s 5 [DISCOVERED HARVEST CACHES] {'NP-1SPEC': '/kaggle/input/notebooks/lorenzopedrini/10-03-01-embedding-performance-v1/v55_4way_ensemble_diagnostics/harvest_NP-1SPEC_B400_N250.pkl.gz', 'NP-XPOL': '/kaggle/input/notebooks/lorenzopedrini/10-03-01-embedding-performance-v1/v55_4way_ensemble_diagnostics/harvest_NP-XPOL_B400_N250.pkl.gz', 'VAL': '/kaggle/input/notebooks/lorenzopedrini/10-03-01-embedding-performance-v1/v55_4way_ensemble_diagnostics/harvest_VAL_B400_N1024.pkl.gz'}
+39.7s 6 [STAGE 1A BUILD] Extracted 879,806 curated rows -> /kaggle/working/stage1a_curated_index.parquet (27.43 MB in 24.8s)
+40.4s 7 [STAGE 1A RAM] Loaded 879,806 curated molecules from stage1a_curated_index.parquet in 0.70s
+40.5s 8 [STAGE 1B RG-INDEX] pubchem_casmi_enriched.parquet | Rows=93,151,393 | RowGroups=947 [100.0..1500.0 Da] (0.03s)
+46.1s 9 
+46.1s 10 ============================================================================================================
+46.1s 11 [VAL | N=1,024] STAGE A1.5: Running UnifiedStage1Retriever (top_f=8, zone_a=+6, max_k=2000, Bit8=MASKED)
+46.1s 12 ============================================================================================================
+73.2s 13 [STAGE 1 RETRIEVE] N=1,024 -> 1,731,576 cands (avg 1691.0/mol) | 1A=0.04s, 1B=13.76s (493/947 RGs, 10 fb), Merge=13.24s | Total=27.04s (26.4 ms/mol)
+96.9s 14 [ORACLE AUDIT | VAL] DeNovo=52.64% | Retrieval=60.45% | UNIFIED UNION=78.12% ★ (+261 rescued by Ret, +181 rescued by DeNovo) | AvgCands=2018.9/mol (11.9s)
+97.0s 15 [STAGE A2 FAST-FP] Computing bitpacked 4,096-bit FPs for 1,899,093 unique SMILES across 4 CPU cores...
+2663.6s 16 -> Bitpacked FPs ready in 2566.6s (972.3 MB RAM | Valid=100.00%)
+2721.4s 17 -> BLAS Stage-2 Scoring done in 57.8s | Unified DF=2,067,338 rows (Total split: 2678.1s)
+2723.2s 18 [EXPORTED MILESTONE-2 SHORTLIST] /kaggle/working/path2_m1_hybrid_funnel/hybrid_top64_VAL.parquet (65,352 rows, 13.92 MB)
+2723.3s 19 
+2723.3s 20 ============================================================================================================
+2723.3s 21 [MILESTONE 1 FUNNEL SHOWDOWN | VAL (N=1,024)]
+2723.3s 22 ============================================================================================================
+2723.3s 23 Stage  Pool%  R@200%  R@64%  Cap@64%  Top-25%  Top-5%  Top-1%  MRR@25
+2723.3s 24 0. Pure De Novo Only (Path-1 R6b)  52.64   52.25  48.14     91.5    43.95   31.64   16.02  0.2315
+2723.3s 25 1. Stage-1 Metadata Only (No FP)  78.12   28.91  25.00     32.0    23.73   22.95   16.99  0.1953
+2723.3s 26 2. Hybrid Union + Pure FP-4096 Only  78.12   63.87  48.54     62.1    36.82   20.70    7.91  0.1368
+2723.3s 27 3. Hybrid Coarse (FP + BioPrior + DN)  78.12   62.11  56.15     71.9    50.98   40.82   24.02  0.3126
+2723.3s 28 4. Quota-Protected Top-64 (M2 Gate) ★  56.15   56.15  56.15    100.0    50.98   40.82   24.02  0.3126
+2723.3s 29 [TOP-64 LOSS FORENSICS | VAL] Lost 225/800 in-pool hits -> {'ZoneA': 10, 'ZoneB': 0, 'ZoneC': 188, 'DeNovoOnly': 27}
+2725.3s 30 
+2725.3s 31 ============================================================================================================
+2725.3s 32 [NP-1SPEC | N=250] STAGE A1.5: Running UnifiedStage1Retriever (top_f=8, zone_a=+6, max_k=2000, Bit8=MASKED)
+2725.3s 33 ============================================================================================================
+2732.1s 34 [STAGE 1 RETRIEVE] N=250 -> 296,142 cands (avg 1184.6/mol) | 1A=0.01s, 1B=4.67s (218/947 RGs, 0 fb), Merge=2.12s | Total=6.80s (27.2 ms/mol)
+2735.8s 35 [ORACLE AUDIT | NP-1SPEC] DeNovo=72.80% | Retrieval=100.00% | UNIFIED UNION=100.00% ★ (+68 rescued by Ret, +0 rescued by DeNovo) | AvgCands=1464.8/mol (2.1s)
+2735.8s 36 [STAGE A2 FAST-FP] Computing bitpacked 4,096-bit FPs for 353,832 unique SMILES across 4 CPU cores...
+3216.2s 37 -> Bitpacked FPs ready in 480.4s (181.2 MB RAM | Valid=100.00%)
+3225.6s 38 -> BLAS Stage-2 Scoring done in 9.4s | Unified DF=366,191 rows (Total split: 500.8s)
+3226.0s 39 [EXPORTED MILESTONE-2 SHORTLIST] /kaggle/working/path2_m1_hybrid_funnel/hybrid_top64_NP-1SPEC.parquet (15,993 rows, 3.40 MB)
+3226.0s 40 
+3226.0s 41 ============================================================================================================
+3226.0s 42 [MILESTONE 1 FUNNEL SHOWDOWN | NP-1SPEC (N=250)]
+3226.0s 43 ============================================================================================================
+3226.0s 44 Stage  Pool%  R@200%  R@64%  Cap@64%  Top-25%  Top-5%  Top-1%  MRR@25
+3226.0s 45 0. Pure De Novo Only (Path-1 R6b)   72.8    72.0   69.6     95.6     67.2    56.4    31.2  0.4215
+3226.0s 46 1. Stage-1 Metadata Only (No FP)  100.0   100.0  100.0    100.0    100.0    94.4    68.8  0.8021
+3226.0s 47 2. Hybrid Union + Pure FP-4096 Only  100.0    84.4   70.8     70.8     60.4    40.0    19.2  0.2879
+3226.0s 48 3. Hybrid Coarse (FP + BioPrior + DN)  100.0    99.2   96.0     96.0     94.4    86.8    65.6  0.7568
+3226.0s 49 4. Quota-Protected Top-64 (M2 Gate) ★   96.0    96.0   96.0    100.0     94.4    86.8    65.6  0.7568
+3226.0s 50 [TOP-64 LOSS FORENSICS | NP-1SPEC] Lost 10/250 in-pool hits -> {'ZoneA': 10, 'ZoneB': 0, 'ZoneC': 0, 'DeNovoOnly': 0}
+3227.6s 51 
+3227.6s 52 ============================================================================================================
+3227.6s 53 [NP-XPOL | N=250] STAGE A1.5: Running UnifiedStage1Retriever (top_f=8, zone_a=+6, max_k=2000, Bit8=MASKED)
+3227.6s 54 ============================================================================================================
+3234.6s 55 [STAGE 1 RETRIEVE] N=250 -> 299,134 cands (avg 1196.5/mol) | 1A=0.03s, 1B=4.99s (218/947 RGs, 0 fb), Merge=2.00s | Total=7.02s (28.1 ms/mol)
+3238.3s 56 [ORACLE AUDIT | NP-XPOL] DeNovo=75.20% | Retrieval=100.00% | UNIFIED UNION=100.00% ★ (+62 rescued by Ret, +0 rescued by DeNovo) | AvgCands=1477.9/mol (2.2s)
+3238.4s 57 [STAGE A2 FAST-FP] Computing bitpacked 4,096-bit FPs for 357,018 unique SMILES across 4 CPU cores...
+3743.0s 58 -> Bitpacked FPs ready in 504.7s (182.8 MB RAM | Valid=100.00%)
+3752.5s 59 -> BLAS Stage-2 Scoring done in 9.5s | Unified DF=369,463 rows (Total split: 525.5s)
+3752.9s 60 [EXPORTED MILESTONE-2 SHORTLIST] /kaggle/working/path2_m1_hybrid_funnel/hybrid_top64_NP-XPOL.parquet (15,999 rows, 3.40 MB)
+3752.9s 61 
+3752.9s 62 ============================================================================================================
+3752.9s 63 [MILESTONE 1 FUNNEL SHOWDOWN | NP-XPOL (N=250)]
+3752.9s 64 ============================================================================================================
+3752.9s 65 Stage  Pool%  R@200%  R@64%  Cap@64%  Top-25%  Top-5%  Top-1%  MRR@25
+3752.9s 66 0. Pure De Novo Only (Path-1 R6b)   75.2    75.2   73.2     97.3     70.0    58.8    32.8  0.4431
+3752.9s 67 1. Stage-1 Metadata Only (No FP)  100.0   100.0  100.0    100.0    100.0    94.4    68.8  0.8021
+3752.9s 68 2. Hybrid Union + Pure FP-4096 Only  100.0    85.6   72.8     72.8     64.8    42.8    21.6  0.3152
+3752.9s 69 3. Hybrid Coarse (FP + BioPrior + DN)  100.0    99.6   96.8     96.8     95.6    91.2    66.0  0.7691
+3752.9s 70 4. Quota-Protected Top-64 (M2 Gate) ★   96.8    96.8   96.8    100.0     95.6    91.2    66.0  0.7691
+3752.9s 71 [TOP-64 LOSS FORENSICS | NP-XPOL] Lost 8/250 in-pool hits -> {'ZoneA': 8, 'ZoneB': 0, 'ZoneC': 0, 'DeNovoOnly': 0}
+3753.1s 72 
+3753.1s 73 ============================================================================================================
+3753.1s 74 [MILESTONE 1 BONUS] NO-TF HYBRID MONOTONIC R8 PREVIEW (5-Fold OOF VAL -> Untouched NP Transfer)
+3753.1s 75 ============================================================================================================
+3757.7s 76 
+3757.7s 77 [HYBRID NO-TF LISTNET WEIGHTS (Monotone, Fitted on VAL Top-64)]
+3757.7s 78 in_ret            : +0.3704
+3757.7s 79 rrf_w             : +0.3321
+3757.7s 80 is_both           : +0.3121
+3757.7s 81 log_pmid          : +0.2733
+3757.7s 82 w_votes           : +0.2013
+3757.7s 83 cur_count         : +0.1777
+3757.7s 84 zone_a            : +0.1226
+3757.7s 85 fp_bll_solo_gap   : +0.1069
+3757.7s 86 is_curated        : +0.0945
+3757.7s 87 cauchy_pen_gap    : -0.0904
+3757.7s 88 fp_bll_smi_gap    : +0.0898
+3757.7s 89 cauchy_pen_z      : -0.0877
+3757.7s 90 
+3757.7s 91 [HYBRID NO-TF MONOTONIC LGB TOP GAIN IMPORTANCES]
+3757.7s 92 in_ret            : 43.26%
+3757.7s 93 rrf_w             : 18.77%
+3757.7s 94 log_pmid          : 15.01%
+3757.7s 95 w_votes           :  7.74%
+3757.7s 96 log_p_ens         :  5.74%
+3757.7s 97 fp_cos_w_gap      :  3.12%
+3757.7s 98 cur_count         :  1.65%
+3757.7s 99 fp_bll_smi_gap    :  1.34%
+3757.7s 100 fp_bll_solo_gap   :  1.26%
+3757.7s 101 is_both           :  0.76%
+3757.8s 102 [SAVED NO-TF PREVIEW BUNDLE] /kaggle/working/path2_m1_hybrid_funnel/reranker_hybrid_m1_notf_preview.pkl
+3757.8s 103 
+3757.8s 104 --- VAL (Top-64 Hybrid Pool, BEFORE Milestone 2 GPU TF) ---
+3757.8s 105 Model  Pool%  R@200%  R@64%  Cap@64%  Top-25%  Top-5%  Top-1%  MRR@25
+3757.8s 106 R8b_Hybrid_ListNet  56.15   56.15  56.15    100.0     54.1   46.88   30.66  0.3777
+3757.8s 107 R8c_Hybrid_LGB  56.15   56.15  56.15    100.0     54.2   47.17   31.93  0.3869
+3757.8s 108 R8d_Hybrid_Blend  56.15   56.15  56.15    100.0     54.1   47.46   32.13  0.3869
+3757.8s 109 
+3757.8s 110 --- NP-1SPEC (Top-64 Hybrid Pool, BEFORE Milestone 2 GPU TF) ---
+3757.8s 111 Model  Pool%  R@200%  R@64%  Cap@64%  Top-25%  Top-5%  Top-1%  MRR@25
+3757.8s 112 R8b_Hybrid_ListNet   96.0    96.0   96.0    100.0     95.6    91.6    69.2  0.7924
+3757.8s 113 R8c_Hybrid_LGB   96.0    96.0   96.0    100.0     95.6    91.6    73.6  0.8237
+3757.8s 114 R8d_Hybrid_Blend   96.0    96.0   96.0    100.0     95.6    91.6    73.2  0.8164
+3757.8s 115 
+3757.8s 116 --- NP-XPOL (Top-64 Hybrid Pool, BEFORE Milestone 2 GPU TF) ---
+3757.8s 117 Model  Pool%  R@200%  R@64%  Cap@64%  Top-25%  Top-5%  Top-1%  MRR@25
+3757.8s 118 R8b_Hybrid_ListNet   96.8    96.8   96.8    100.0     96.8    92.4    69.6  0.7990
+3757.8s 119 R8c_Hybrid_LGB   96.8    96.8   96.8    100.0     96.8    94.0    74.8  0.8323
+3757.8s 120 R8d_Hybrid_Blend   96.8    96.8   96.8    100.0     96.8    93.2    71.6  0.8133
+3757.8s 121 
+3757.8s 122 ============================================================================================================
+3757.8s 123 [MILESTONE 1 COMPLETE in 62.38 min] Outputs saved to /kaggle/working/path2_m1_hybrid_funnel/
+3757.8s 124 Next Step -> Attach this output folder to Milestone 2 (GPU 2-Way SMILES TF + Final Hybrid R8d).
+3757.8s 125 ============================================================================================================
+3762.1s 126 /usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\|'
+3762.1s 127 cells[i][c] = re.sub('\\\\\|', '|', cell)
+3762.5s 128 /usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\_'
+3762.5s 129 text = re.sub(r'_', '\_', text) # Escape underscores in display text
+3763.6s 130 [NbConvertApp] Converting notebook __script__.ipynb to html
+3765.3s 131 [NbConvertApp] Writing 576886 bytes to __results__.html

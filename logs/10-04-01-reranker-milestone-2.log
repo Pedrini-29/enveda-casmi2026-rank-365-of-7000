@@ -1,0 +1,114 @@
+15.7s 1 ============================================================================================================
+15.7s 2 [MILESTONE 2] Unified Top-64 2-Way SMILES TF + Hybrid Monotonic R8 | Device: cuda | AMP: torch.float16
+15.7s 3 [MILESTONE 2] LightGBM=True | APE_Util=True | HF_Tok=True
+15.7s 4 [MILESTONE 2] GPU: Tesla T4 (14.6 GB)
+15.7s 5 ============================================================================================================
+16.7s 6 [DISCOVERED MILESTONE-1 SHORTLISTS] {'VAL': '/kaggle/input/notebooks/lorenzopedrini/10-04-01-reranker-milestone-1/path2_m1_hybrid_funnel/hybrid_top64_VAL.parquet', 'NP-1SPEC': '/kaggle/input/notebooks/lorenzopedrini/10-04-01-reranker-milestone-1/path2_m1_hybrid_funnel/hybrid_top64_NP-1SPEC.parquet', 'NP-XPOL': '/kaggle/input/notebooks/lorenzopedrini/10-04-01-reranker-milestone-1/path2_m1_hybrid_funnel/hybrid_top64_NP-XPOL.parquet'}
+17.0s 7 [LOADED VAL     ] Rows=65,352 | Mols=1,024 | PoolHits=575/1,024
+17.2s 8 [LOADED NP-1SPEC] Rows=15,993 | Mols=250 | PoolHits=240/250
+17.4s 9 [LOADED NP-XPOL ] Rows=15,999 | Mols=250 | PoolHits=242/250
+48.5s 10 [SPECTRA LOADED in 31.1s] Matched 83,594 spectra across 1,273/1,273 unique target molecules
+50.3s 11 [LOADED SMI_FWD] V=1,119(ape) | max_len=64 | Params=40,112,970 [OK]
+53.0s 12 -> [SMI_FWD] Tokenized 86,322/86,323 unique SMILES (100.00%) @ max_len=64
+83.5s 13 -> [SMI_FWD | VAL     ] 65,351/65,352 pairs (100.00% cov) in 30.5s
+91.1s 14 -> [SMI_FWD | NP-1SPEC] 15,993/15,993 pairs (100.00% cov) in 7.6s
+116.4s 15 -> [SMI_FWD | NP-XPOL ] 15,999/15,999 pairs (100.00% cov) in 25.3s
+118.0s 16 [LOADED SMI_REV] V=1,119(ape) | max_len=64 | Params=40,112,970 [OK]
+120.5s 17 -> [SMI_REV] Tokenized 86,322/86,323 unique SMILES (100.00%) @ max_len=64
+149.1s 18 -> [SMI_REV | VAL     ] 65,351/65,352 pairs (100.00% cov) in 28.6s
+156.6s 19 -> [SMI_REV | NP-1SPEC] 15,993/15,993 pairs (100.00% cov) in 7.5s
+181.8s 20 -> [SMI_REV | NP-XPOL ] 15,999/15,999 pairs (100.00% cov) in 25.2s
+181.9s 21 [STAGE A3 COMPLETE] 2-Way SMILES TF finished across all splits in 132.8s.
+182.5s 22 [EXPORTED] /kaggle/working/path2_m2_hybrid_reranker/hybrid_top64_tf_VAL.parquet (65,352 rows, 17.02 MB)
+182.6s 23 [EXPORTED] /kaggle/working/path2_m2_hybrid_reranker/hybrid_top64_tf_NP-1SPEC.parquet (15,993 rows, 4.13 MB)
+182.8s 24 [EXPORTED] /kaggle/working/path2_m2_hybrid_reranker/hybrid_top64_tf_NP-XPOL.parquet (15,999 rows, 4.13 MB)
+182.8s 25 
+182.8s 26 [NP-XPOL PURE 2-WAY TF CHECK] Packed-Only MRR@25=0.4231 (T1 27.6%) vs Multi-Spec (50/50) MRR@25=0.4295 (T1 29.2%)
+182.8s 27 
+182.8s 28 ============================================================================================================
+182.8s 29 [STAGE B TRAINING] Fitting Hybrid Monotonic R8 (No-TF vs +2Way-SMILES-TF) 5-Fold OOF on VAL
+182.8s 30 ============================================================================================================
+192.1s 31 
+192.1s 32 [LEARNED +2WAY-TF HYBRID LISTNET WEIGHTS (Zero Inverted Signs)]
+192.1s 33 in_ret            : +0.3058
+192.1s 34 is_both           : +0.2547
+192.1s 35 log_pmid          : +0.2434
+192.1s 36 rrf_w             : +0.2117
+192.1s 37 tf_z_min          : +0.1958
+192.1s 38 tf_z_w            : +0.1905
+192.1s 39 cur_count         : +0.1598
+192.1s 40 tf_gap_w          : +0.1343
+192.1s 41 w_votes           : +0.1251
+192.1s 42 zone_a            : +0.1110
+192.1s 43 tf_lse_w          : +0.1087
+192.1s 44 is_curated        : +0.0929
+192.1s 45 b_coconut         : +0.0758
+192.1s 46 fp_bll_solo_gap   : +0.0740
+192.1s 47 
+192.1s 48 [LEARNED +2WAY-TF HYBRID MONOTONIC LGB GAIN IMPORTANCES] (2-Way SMILES TF Total = 42.7%)
+192.1s 49 in_ret            : 32.97%
+192.1s 50 tf_gap_w          : 26.12%
+192.1s 51 log_pmid          : 15.72%
+192.1s 52 tf_z_min          :  7.68%
+192.1s 53 tf_z_w            :  6.93%
+192.1s 54 cur_count         :  2.02%
+192.1s 55 rrf_w             :  1.96%
+192.1s 56 tf_lse_w          :  1.92%
+192.1s 57 is_both           :  0.74%
+192.1s 58 fp_cos_w_gap      :  0.73%
+192.1s 59 fp_bll_solo_gap   :  0.70%
+192.1s 60 cauchy_pen_gap    :  0.63%
+192.1s 61 
+192.1s 62 ============================================================================================================
+192.1s 63 [MILESTONE 2 SHOWDOWN | VAL (N=1,024) — Path-2 Hybrid + 2-Way SMILES TF]
+192.1s 64 ============================================================================================================
+192.1s 65 Stage  Pool%  Top-25%  Top-5%  Top-1%  MRR@25  #2-5
+192.1s 66 0. M1 Coarse Hybrid (No TF, No ML)  56.15    50.98   40.82   24.02  0.3126   172
+192.1s 67 1. Pure 2-Way SMILES TF Only (tf_z_w)  56.15    50.29   35.25   16.89  0.2497   188
+192.1s 68 2. M1 Hybrid LGB (No-TF Baseline)  56.15    54.10   47.27   31.05  0.3826   163
+192.1s 69 3. M2 Hybrid ListNet (+2Way TF)  56.15    55.37   49.51   31.93  0.3927   180
+192.1s 70 4. M2 Hybrid Monotonic LGB (+2Way TF)  56.15    55.18   49.80   33.30  0.4053   168
+192.1s 71 5. M2 Hybrid Blend 0.4LN+0.6LGB (+TF)  56.15    55.37   50.10   33.11  0.4027   174
+192.1s 72 6. M2 Hybrid Blend 0.2LN+0.8LGB (+TF)★  56.15    55.18   50.10   34.08  0.4079   164
+192.1s 73 
+192.1s 74 [CLASS-2 vs CLASS-3 SAFETY AUDIT ON VAL (In-Pool Subsets, Conditioned on Top-64 Hits)]
+192.2s 75 Subset  NoTF_LGB_MRR  NoTF_T1%  M2_+TF_MRR  M2_+TF_T1%  Delta_MRR
+192.2s 76 Both Ret & DeNovo (n=341)        0.7917     66.57      0.8125       70.09     0.0208
+192.2s 77 RetOnly [Class 2] (n=80)        0.8714     78.75      0.8744       78.75     0.0030
+192.2s 78 DeNovoOnly [Class 3 Proxy] (n=154)        0.3382     18.18      0.4592       30.52     0.1210
+192.2s 79 
+192.2s 80 ============================================================================================================
+192.2s 81 [MILESTONE 2 SHOWDOWN | NP-1SPEC (N=250) — Path-2 Hybrid + 2-Way SMILES TF]
+192.2s 82 ============================================================================================================
+192.2s 83 Stage  Pool%  Top-25%  Top-5%  Top-1%  MRR@25  #2-5
+192.2s 84 0. M1 Coarse Hybrid (No TF, No ML)   96.0     94.4    86.8    65.6  0.7568    53
+192.2s 85 1. Pure 2-Way SMILES TF Only (tf_z_w)   96.0     84.4    58.8    29.6  0.4350    73
+192.2s 86 2. M1 Hybrid LGB (No-TF Baseline)   96.0     95.2    91.6    75.2  0.8286    40
+192.2s 87 3. M2 Hybrid ListNet (+2Way TF)   96.0     95.6    92.0    66.8  0.7782    63
+192.2s 88 4. M2 Hybrid Monotonic LGB (+2Way TF)   96.0     95.6    92.0    74.4  0.8238    43
+192.2s 89 5. M2 Hybrid Blend 0.4LN+0.6LGB (+TF)   96.0     95.6    92.0    71.6  0.8067    51
+192.2s 90 6. M2 Hybrid Blend 0.2LN+0.8LGB (+TF)★   96.0     95.6    92.0    72.0  0.8104    50
+192.3s 91 
+192.3s 92 ============================================================================================================
+192.3s 93 [MILESTONE 2 SHOWDOWN | NP-XPOL (N=250) — Path-2 Hybrid + 2-Way SMILES TF]
+192.3s 94 ============================================================================================================
+192.3s 95 Stage  Pool%  Top-25%  Top-5%  Top-1%  MRR@25  #2-5
+192.3s 96 0. M1 Coarse Hybrid (No TF, No ML)   96.8     95.6    91.2    66.0  0.7691    63
+192.3s 97 1. Pure 2-Way SMILES TF Only (tf_z_w)   96.8     83.6    58.4    29.2  0.4295    73
+192.3s 98 2. M1 Hybrid LGB (No-TF Baseline)   96.8     96.8    93.6    75.2  0.8312    46
+192.3s 99 3. M2 Hybrid ListNet (+2Way TF)   96.8     96.8    91.6    68.0  0.7859    59
+192.3s 100 4. M2 Hybrid Monotonic LGB (+2Way TF)   96.8     96.8    92.8    74.0  0.8242    46
+192.3s 101 5. M2 Hybrid Blend 0.4LN+0.6LGB (+TF)   96.8     96.8    93.2    70.8  0.8068    56
+192.3s 102 6. M2 Hybrid Blend 0.2LN+0.8LGB (+TF)★   96.8     96.8    93.6    71.6  0.8116    55
+192.3s 103 
+192.3s 104 ============================================================================================================
+192.3s 105 [MILESTONE 2 COMPLETE in 2.94 min]
+192.3s 106 • Production Hybrid Bundle : /kaggle/working/path2_m2_hybrid_reranker/reranker_hybrid_path2_v1.pkl (265.0 KB)
+192.3s 107 • TF-Scored Top-64 Parquets: /kaggle/working/path2_m2_hybrid_reranker/hybrid_top64_tf_*.parquet
+192.3s 108 ============================================================================================================
+197.1s 109 /usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\|'
+197.1s 110 cells[i][c] = re.sub('\\\\\|', '|', cell)
+197.3s 111 /usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\_'
+197.3s 112 text = re.sub(r'_', '\_', text) # Escape underscores in display text
+198.2s 113 [NbConvertApp] Converting notebook __script__.ipynb to html
+199.6s 114 [NbConvertApp] Writing 773213 bytes to __results__.html

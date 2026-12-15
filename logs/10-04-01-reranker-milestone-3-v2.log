@@ -1,0 +1,55 @@
+11.2s 1 ============================================================================================================
+11.2s 2 CASMI 2026 — PATH 2 MILESTONE 3 (v2): PRECURSOR-MASKED TIER-0 RE-CALIBRATION (ZERO REBUILD)
+11.2s 3 ============================================================================================================
+12.9s 4 [DISCOVERED] Tier-0 Index : /kaggle/input/notebooks/lorenzopedrini/10-04-01-reranker-milestone-3/path2_m3_tier0/tier0_train_spectral_index.npz
+12.9s 5 [DISCOVERED] M2 Parquets  : ['VAL', 'NP-1SPEC', 'NP-XPOL'] | Bundle: /kaggle/input/notebooks/lorenzopedrini/10-04-01-reranker-milestone-2/path2_m2_hybrid_reranker/reranker_hybrid_path2_v1.pkl
+16.2s 6 [TIER-0 v2 LOADED] /kaggle/input/notebooks/lorenzopedrini/10-04-01-reranker-milestone-3/path2_m3_tier0/tier0_train_spectral_index.npz | Specs=2,539,593 | UniqMols=275,808 (3.27s)
+17.0s 7 [INDEX MAP] Grouped 2,539,593 spectra across 275,808 unique molecules in 0.81s
+17.0s 8 
+17.0s 9 ============================================================================================================
+17.0s 10 [REGIME A v2] PRECURSOR-MASKED CLASS-1 RECOVERY (Cross-Library N=300 & Cross-Spectrum N=500)
+17.0s 11 ============================================================================================================
+21.5s 12 [Class-1 Cross-Library (Diff Lab/Inst)  | N=300] Precursor-Masked Raw: Top-1= 84.0% | Top-5= 86.0% | MRR@25=0.8494 (3.8s)
+29.4s 13 [Class-1 Cross-Spectrum (Diff CE/Add)   | N=500] Precursor-Masked Raw: Top-1= 72.6% | Top-5= 79.8% | MRR@25=0.7602 (7.9s)
+29.5s 14 
+29.5s 15 ============================================================================================================
+29.5s 16 [REGIME B v2] PRECURSOR-MASKED UNSEEN SAFETY AUDIT ON MILESTONE 2 (`exclude_self_ik14=True`)
+29.5s 17 ============================================================================================================
+48.4s 18 [VAL      | N=1024] M2 Base=0.4276 | Masked Decoys (AND>=0.85/6f)=102 (10.0%) | (AND>=0.90/8f)=69 (6.7%) (18.9s)
+51.2s 19 [NP-1SPEC | N= 250] M2 Base=0.8238 | Masked Decoys (AND>=0.85/6f)=20 (8.0%) | (AND>=0.90/8f)=9 (3.6%) (2.8s)
+55.4s 20 [NP-XPOL  | N= 250] M2 Base=0.8242 | Masked Decoys (AND>=0.85/6f)=42 (16.8%) | (AND>=0.90/8f)=18 (7.2%) (4.3s)
+55.4s 21 
+55.4s 22 [NP-XPOL FALSE-POSITIVE FORENSICS (Surviving Precursor-Masked AND>=0.90 & Frags>=8: 22 hits)]
+55.4s 23 mol= 34 | decoy_ik=GYFFKZTYYAFCTR | Ent=0.994 Cos=1.000 Frags=12 | SpecHits70=1/4 | dM=0.45mDa | InM2Top15=1
+55.4s 24 mol=158 | decoy_ik=NDUAXKHGCJIYEQ | Ent=0.967 Cos=0.970 Frags=27 | SpecHits70=3/4 | dM=1.04mDa | InM2Top15=1
+55.4s 25 mol=132 | decoy_ik=BRMNMGRFCCRFNA | Ent=0.961 Cos=0.965 Frags=28 | SpecHits70=1/4 | dM=0.03mDa | InM2Top15=0
+55.4s 26 mol= 94 | decoy_ik=RTATXGUCZHCSNG | Ent=0.960 Cos=0.962 Frags= 9 | SpecHits70=2/2 | dM=0.20mDa | InM2Top15=1
+55.4s 27 mol=202 | decoy_ik=ZABDAGALHQDSEU | Ent=0.942 Cos=0.945 Frags=28 | SpecHits70=4/4 | dM=0.08mDa | InM2Top15=1
+55.4s 28 mol= 63 | decoy_ik=VCCNKWWXYVWTLT | Ent=0.933 Cos=0.959 Frags= 9 | SpecHits70=4/4 | dM=1.06mDa | InM2Top15=1
+55.4s 29 mol= 40 | decoy_ik=VVNZTBWEMYZROS | Ent=0.931 Cos=0.958 Frags=11 | SpecHits70=4/4 | dM=0.98mDa | InM2Top15=0
+55.4s 30 mol= 56 | decoy_ik=DBNRXFUZVXXVAH | Ent=0.930 Cos=0.944 Frags=22 | SpecHits70=3/4 | dM=0.70mDa | InM2Top15=0
+55.4s 31 
+55.4s 32 ============================================================================================================
+55.4s 33 [TIER-0 v2 RE-CALIBRATION SWEEP] Precursor-Masked Class-1 Recovery vs Class-2/3 Safety
+55.4s 34 ============================================================================================================
+55.7s 35 Gate_Policy  C1_XLib_TPR%  C1_XLib_Prec%  C1_XSpec_TPR%  VAL_FPR%  VAL_MRR  VAL_dMRR  NP-1SPEC_FPR%  NP-1SPEC_MRR  NP-1SPEC_dMRR  NP-XPOL_FPR%  NP-XPOL_MRR  NP-XPOL_dMRR
+55.7s 36 V2-G0. Disabled (M2 Only)           0.0          100.0            0.0       0.0   0.4276    0.0000            0.0        0.8238         0.0000           0.0       0.8242        0.0000
+55.7s 37 V2-G1. Masked AND>=0.92, F>=8          62.7           98.4           19.6       5.6   0.4226   -0.0050            1.6        0.8178        -0.0060           4.8       0.8062       -0.0180
+55.7s 38 V2-G2. Masked AND>=0.88, F>=8          67.0           97.6           26.6       7.8   0.4196   -0.0080            5.2        0.8077        -0.0161          11.6       0.7803       -0.0439
+55.7s 39 V2-G3. Masked AND>=0.88, F>=8 + MSGuard          66.3           98.0           26.6       7.8   0.4196   -0.0080            5.2        0.8077        -0.0161          10.0       0.7864       -0.0378
+55.7s 40 V2-G4. Masked AND>=0.90, F>=8 + MS+Marg          59.3           91.8           22.2       6.2   0.4223   -0.0053            3.2        0.8118        -0.0120           4.8       0.8042       -0.0200
+55.7s 41 V2-G5. Masked AND>=0.92, F>=10 + MSGuard          61.0           98.9           17.4       5.5   0.4227   -0.0049            1.6        0.8178        -0.0060           4.0       0.8102       -0.0140
+55.7s 42 V2-G6. Soft Boost Only (+2.5, MSGuard)          66.3           98.0           26.6       7.8   0.4231   -0.0045            5.2        0.8118        -0.0120          10.0       0.7964       -0.0278
+55.7s 43 V2-G7. M2-Top15 Agree OR Ultra(0.95/10f)          66.3           98.0           26.6       5.9   0.4215   -0.0061            4.4        0.8098        -0.0140           8.8       0.7905       -0.0337
+55.7s 44 
+55.7s 45 [SAFETY GUARD TRIGGERED] No Tier-0 policy cleared all unseen safety floors -> locking `enabled = False` (Pure M2).
+55.7s 46 
+55.7s 47 ============================================================================================================
+55.7s 48 [MILESTONE 3 v2 COMPLETE in 44.5s] Saved -> /kaggle/working/path2_m3_tier0_v2/tier0_v2_calibration_config.json
+55.7s 49 ============================================================================================================
+58.7s 50 /usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\|'
+58.7s 51 cells[i][c] = re.sub('\\\\\|', '|', cell)
+59.0s 52 /usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\_'
+59.0s 53 text = re.sub(r'_', '\_', text) # Escape underscores in display text
+59.9s 54 [NbConvertApp] Converting notebook __script__.ipynb to html
+61.2s 55 [NbConvertApp] Writing 476969 bytes to __results__.html
