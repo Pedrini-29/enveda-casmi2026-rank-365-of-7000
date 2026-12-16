@@ -10,7 +10,7 @@ SMILES. The metric is MRR@25 on the first block of the InChIKey.
 | **Final submission** | `submission/casmi26_submission_path2_m11_testlike_new4.py` ("NEW4") |
 | **Public LB** | 0.368 |
 | **Private LB (final)** | **0.381** |
-| **Final rank** | **375 of 7,000+ teams** |
+| **Final rank** | **365 of 7,000+ teams** |
 | **Ranker** | M11B dual-polarity bundle, retrained on a test-like VAL |
 | **Generators** | SMI_FWD / SMI_REV v5.5 (SMILES) + SF_FWD / SF_REV v5.7 (BPE-SELFIES) |
 | **Runtime** | ~60–65 min for 400 molecules on a Kaggle T4, `Internet: OFF` |

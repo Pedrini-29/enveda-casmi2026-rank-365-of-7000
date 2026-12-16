@@ -1,7 +1,7 @@
 # NEW4 final model weights — loading, inputs and architecture
 
 Everything the final submission `submission/casmi26_submission_path2_m11_testlike_new4.py` loads at run time.
-That submission scored **public LB 0.368 → private LB 0.381 (rank 375 of 7,000+ teams)**.
+That submission scored **public LB 0.368 → private LB 0.381 (rank 365 of 7,000+ teams)**.
 
 NEW4 is **not a single network**. It is a 9-stage pipeline whose trained parts are four de novo generators, three
 neural scorers, two gradient-boosted rankers, two spectral/fingerprint indexes, and two third-party simulators.
